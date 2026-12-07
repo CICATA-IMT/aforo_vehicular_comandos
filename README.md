@@ -55,6 +55,8 @@ reproduccion.
 - `R`: suma un autobus.
 - `F`: suma un trailer.
 - `Barra espaciadora`: pausa o reanuda el video.
+- **Velocidad del video**: selecciona 1x, 1.5x, 2x o 3x con los botones
+  situados encima de los controles de reproduccion.
 - **Guardar aforo actual**: guarda inmediatamente los conteos del video
   seleccionado, aunque la reproduccion no haya terminado.
 - **Reiniciar video y conteos**: vuelve al primer frame y pone en cero los
@@ -77,3 +79,10 @@ de lectura o escritura, la aplicacion muestra un mensaje en pantalla.
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+## Landing page SiT-LOG
+
+La carpeta `landing-page/` contiene una landing page estatica e independiente
+para presentar el Laboratorio Nacional en Sistemas de Transporte y Logistica.
+No requiere instalar paquetes: abre `landing-page/index.html` en un navegador
+o publica la carpeta en un servidor de sitios estaticos.

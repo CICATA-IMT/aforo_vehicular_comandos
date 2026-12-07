@@ -14,6 +14,7 @@ from aforo.video_stream import VideoEvent, VideoStream
 
 
 VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".wmv", ".m4v"}
+PLAYBACK_SPEEDS = {"1x": 1.0, "1.5x": 1.5, "2x": 2.0, "3x": 3.0}
 KEY_CATEGORIES = {
     "q": "Motos",
     "w": "Carros",
@@ -33,6 +34,8 @@ class AforoApp:
         self.current_video: Path | None = None
         self.stream: VideoStream | None = None
         self.video_fps = 25.0
+        self.playback_speed = 1.0
+        self.playback_speed_var = tk.StringVar(value="1x")
         self.video_size: tuple[int, int] | None = None
         self.photo: ImageTk.PhotoImage | None = None
         self.last_frame: Any | None = None
@@ -133,6 +136,19 @@ class AforoApp:
 
         controls = ttk.Frame(sidebar)
         controls.pack(fill=tk.X, pady=(10, 0))
+        speed_controls = ttk.LabelFrame(controls, text="Velocidad del video")
+        speed_controls.pack(fill=tk.X, pady=(0, 6))
+        for label, speed in PLAYBACK_SPEEDS.items():
+            ttk.Radiobutton(
+                speed_controls,
+                text=label,
+                value=label,
+                variable=self.playback_speed_var,
+                style="Toolbutton",
+                command=lambda selected_speed=speed: self._set_playback_speed(
+                    selected_speed
+                ),
+            ).pack(side=tk.LEFT, expand=True, fill=tk.X)
         self.play_button = ttk.Button(
             controls, text="Pausar", command=self._toggle_playback
         )
@@ -250,8 +266,7 @@ class AforoApp:
             height, width = event.frame.shape[:2]
             self.video_size = (width, height)
             self._render_frame(event.frame)
-            frame_delay = max(1, round(1000 / self.video_fps))
-            self._schedule_poll(frame_delay)
+            self._schedule_poll(self._frame_delay_ms())
         elif event.kind == "end":
             self._finish_video()
         elif event.kind == "error":
@@ -416,6 +431,12 @@ class AforoApp:
                 self.after_id = None
             self.play_button.configure(text="Reanudar")
             self._set_state("Video pausado")
+
+    def _set_playback_speed(self, speed: float) -> None:
+        self.playback_speed = speed
+
+    def _frame_delay_ms(self) -> int:
+        return max(1, round(1000 / (self.video_fps * self.playback_speed)))
 
     def _on_key_press(self, event: tk.Event) -> str | None:
         key = event.char.lower()

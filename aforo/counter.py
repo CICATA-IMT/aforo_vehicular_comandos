@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 
 
-CATEGORIES = ("Motos", "Carros", "Camionetas", "Autobuses", "Trailers")
+CATEGORIES = ("Motos", "Carros", "Camionetas", "Autobuses")
 
 
 @dataclass

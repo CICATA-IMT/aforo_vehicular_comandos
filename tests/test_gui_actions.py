@@ -8,6 +8,20 @@ from aforo.gui import AforoApp
 
 
 class GuiActionTests(unittest.TestCase):
+    def test_playback_speed_sets_frame_interval(self) -> None:
+        app = AforoApp.__new__(AforoApp)
+        app.video_fps = 25.0
+
+        for speed, expected_delay in (
+            (1.0, 40),
+            (1.5, 27),
+            (2.0, 20),
+            (3.0, 13),
+        ):
+            with self.subTest(speed=speed):
+                app._set_playback_speed(speed)
+                self.assertEqual(app._frame_delay_ms(), expected_delay)
+
     def test_f_key_increments_trailers(self) -> None:
         app = AforoApp.__new__(AforoApp)
         app._increment_count = Mock()
